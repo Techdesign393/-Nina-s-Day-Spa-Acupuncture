@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nina’s Day Spa & Acupuncture</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html { font-family: 'Roboto', sans-serif; color: #333; background-color: #faf9f6; scroll-behavior: smooth; }
+    h1, h2 { font-family: 'Playfair Display', serif; color: #3b3b3b; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav {
+      position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.9);
+      display: flex; justify-content: center; gap: 30px;
+      padding: 15px 0; box-shadow: 0 2px 5px rgba(0,0,0,0.1); z-index: 1000;
+    }
+    nav a { color: #3b3b3b; font-weight: bold; }
+    nav a:hover { color: #a1cbbf; }
+
+    /* Hero with Parallax */
+    .hero {
+      position: relative; height: 100vh;
+      background: url('https://images.unsplash.com/photo-1556228720-84d0c1e81b48?auto=format&fit=crop&w=1470&q=80') center/cover fixed;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; color: #fff;
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(161,203,191,0.4));
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+    .hero p { margin-top: 10px; font-size: 1.2rem; }
+
+    /* Buttons Shimmer */
+    @keyframes shimmer {
+      0% { background-position: -200px 0; }
+      100% { background-position: 200px 0; }
+    }
+    .hero button {
+      margin-top: 20px; padding: 12px 30px; border: none; border-radius: 30px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.8), rgba(255,255,255,1));
+      background-size: 200% 100%; color: #333; font-weight: bold; cursor: pointer;
+      transition: background 0.3s; animation: shimmer 2s infinite linear;
+    }
+    .hero button:hover { background-color: #fff; }
+
+    /* Sections */
+    section { padding: 100px 20px; max-width: 1100px; margin: auto; }
+    .about, .services, .acupuncture, .products, .ask { text-align: center; }
+    .about p, .services ul, .acupuncture p, .products p, .ask p { margin: 15px auto; line-height: 1.6; }
+
+    /* Services list style */
+    .services ul { list-style-type: none; columns: 2; text-align: left; max-width: 800px; margin: 0 auto; }
+    .services li { margin-bottom: 8px; }
+    .services li::before { content: '• '; color: #a1cbbf; }
+
+    footer { text-align: center; padding: 50px 20px; background: #f0eee8; color: #555; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#acupuncture">Acupuncture</a>
+    <a href="#products">Products</a>
+    <a href="#ask">Ask Yen</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home" data-aos="fade-in">
+    <div class="hero-content">
+      <h1>Nina’s Day Spa & Acupuncture</h1>
+      <p>Relax. Rejuvenate. Renew.</p>
+      <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Discover More</button>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about" data-aos="fade-up">
+    <h2>About Nina’s</h2>
+    <p><strong>7423 Burnet Rd, Austin, TX 78757 • (512) 450-1595</strong><br>
+    Open Mon–Tue: 10 AM–5 PM | Wed–Sat: 10 AM–6:30 PM<br>
+    After-hours by appointment. Closed Sundays.</p>
+    <p>Since 1994, Nina’s Day Spa & Acupuncture has offered Austin the best in skin, nail, full-body, and Traditional Chinese Medicine therapies. Mimi and her husband Yen—a family-run team for over 25 years—provide personalized service, using the right treatments and products at the most affordable salon prices in town. Offering specialty treatments such as microdermabrasion, glycolic peels, waxing, permanent makeup, and temporary eyelashes and hair services.</p>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services" data-aos="fade-up">
+    <h2>Our Services</h2>
+    <ul>
+      <li>Nails (including European spa manicure)</li>
+      <li>Waxing (Leg, Bikini, Brazilian, Lip, Chin, Eyebrow)</li>
+      <li>Glycolic Peels & Microdermabrasion</li>
+      <li>Temporary Eyelashes, Individual Permed Lashes</li>
+      <li>Leg, Bikini, Brazilian Bikini, Lip, Chin, Eyebrow</li>
+      <li>Permanent Makeup</li>
+      <li>Body Massage & Spa Treatments</li>
+      <li>Electrolysis</li>
+    </ul>
+    <p>Acupuncture and health consultations with Yen available, plus one of North Austin’s largest Holistic Dispensaries.</p>
+  </section>
+
+  <!-- Acupuncture Section -->
+  <section class="acupuncture" id="acupuncture" data-aos="fade-up">
+    <h2>Acupuncture – Consultation with Yen</h2>
+    <p>Acupuncture involves inserting ultra-fine needles into strategic points of the body. A core part of Traditional Chinese Medicine, it’s believed to rebalance your qi (energy flow). Western perspectives view it as stimulating nerves, muscles, and connective tissue to boost your body’s natural pain relief and circulation.</p>
+    <p>Yen is available by appointment only. For questions about herbal supplements or Chinese medicine, head to the “Ask Yen” section.</p>
+  </section>
+
+  <!-- Products Section -->
+  <section class="products" id="products" data-aos="fade-up">
+    <h2>Featured Products</h2>
+    <p>Nina’s is an authorized carrier of Yon-Ka of Paris, offering a full range of face and body skincare products you can purchase to continue your beauty routine at home. Yon-Ka treatments combine the professional’s touch with expertly crafted procedures and essential oils to deliver visible results and a deep sense of well-being.</p>
+  </section>
+
+  <!-- Ask Yen Section -->
+  <section class="ask" id="ask" data-aos="fade-up">
+    <h2>Ask Yen</h2>
+    <p>Have health concerns? Curious about holistic remedies or herbal supplements? Yen K. Siu, a multi-generational Chinese herbal traditionalist, is here to help. Submit your questions, and receive thoughtful responses within 5 business days.</p>
+    <p><em>Note: This information is for educational purposes only and not medical advice. Consult your healthcare provider for acute or chronic conditions.</em></p>
+  </section>
+
+  <!-- Contact / Footer Section -->
+  <section class="contact" id="contact" data-aos="fade-up">
+    <h2>Contact & Location</h2>
+    <p><strong>7423 Burnet Rd, Austin, TX 78757</strong></p>
+    <p>Phone: (512) 450-1595</p>
+    <p>Hours: Mon–Tue: 10 AM–5 PM | Wed–Sat: 10 AM–6:30 PM | After-hours by appointment | Closed Sundays</p>
+  </section>
+
+  <footer>
+    &copy; 2025 Nina’s Day Spa & Acupuncture. All Rights Reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({ duration: 1000, once: true });
+  </script>
+</body>
+</html>
